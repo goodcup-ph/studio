@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Farm Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000; --dark:#1B1B1B; --white:#fff; --crema:#EDE9E4; --cashew:#D1C8C1;
+  --muted:#5f5852; --deep:#A9641F;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--white);color:var(--black);font-family:var(--sans);font-size:17px;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+.wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+header{padding:16px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.lockup{display:inline-flex;align-items:center;min-height:44px}
+.lockup img{display:block;height:48px;width:auto}
+.home{font-size:16px;font-weight:500;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;border-bottom:1.5px solid transparent}
+.home:hover{border-bottom-color:var(--black)}
+
+.hero{background:var(--crema);padding:44px 0 40px}
+h1{font-weight:700;font-size:clamp(40px,8vw,68px);line-height:1.04}
+.sub{margin-top:12px;font-size:19px;color:var(--dark);max-width:40ch}
+.count{margin-top:18px;font-size:16px;font-weight:500;color:var(--dark)}
+
+.tools{padding:24px 0 8px;display:flex;flex-direction:column;gap:14px}
+.search{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1.5px solid var(--cashew);border-radius:2px;background:var(--white);color:var(--black)}
+.search:focus{outline:none;border-color:var(--black)}
+.search:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.segs{display:flex;flex-wrap:wrap;gap:10px 24px}
+.seg{display:inline-flex;border:1.5px solid var(--cashew);border-radius:2px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;font-weight:500;background:var(--white);color:var(--dark);border:0;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .14s}
+.seg button+button{box-shadow:inset 1.5px 0 0 var(--cashew)}
+.seg button[aria-pressed="true"]{background:var(--black);color:var(--white)}
+.seg button:focus-visible,.tile:focus-visible,.back:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+
+.grid{display:grid;gap:36px 24px;grid-template-columns:1fr;padding:20px 0 56px}
+.tile{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+.pic{aspect-ratio:4/3;background:var(--crema);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.nopic{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:14px;font-weight:500}
+.nopic svg{width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tile h2{font-size:22px;line-height:1.2;font-weight:700;margin-top:6px}
+.tile:hover h2{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.who{font-size:16px;color:var(--dark)}
+.line{font-size:15px;color:var(--muted)}
+.state{font-size:14px;font-weight:500;color:var(--deep)}
+.empty{padding:20px 0 60px;color:var(--muted)}
+
+/* one farm */
+.farm{padding-top:8px;padding-bottom:64px}
+.back{font:inherit;font-size:16px;font-weight:500;background:none;border:0;cursor:pointer;min-height:44px;padding:0;color:var(--black);text-decoration:underline;text-underline-offset:4px}
+.farm .hero-pic{margin-top:12px;aspect-ratio:3/2;background:var(--crema);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pic img.tall,.farm .hero-pic img.tall{object-position:50% 12%}
+.farm .hero-pic.is-empty{aspect-ratio:auto;height:160px}
+.farm .hero-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.farm h1:focus{outline:none}
+.farm h1{margin-top:28px;font-size:clamp(34px,6vw,56px)}
+.farm .who{font-size:19px;margin-top:8px}
+.cols{display:grid;grid-template-columns:1fr;gap:32px;margin-top:28px}
+.facts{border-top:1.5px solid var(--cashew)}
+.facts div{display:grid;grid-template-columns:9.5em 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--cashew);font-size:16px}
+.facts dt{color:var(--muted)}
+.facts dd{color:var(--black)}
+.story h2,.extra h2{font-size:22px;font-weight:700;margin:28px 0 8px}
+.story h2:first-child{margin-top:0}
+.story p{margin-top:10px;color:var(--dark);max-width:62ch}
+.extra ul{list-style:none}
+.extra li{padding:9px 0;border-bottom:1px solid var(--cashew);font-size:16px}
+.extra li b{color:var(--deep);font-weight:700;margin-right:8px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:28px}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--crema)}
+
+footer{margin-top:auto;border-top:1px solid var(--crema);padding:24px 0 32px;font-size:15px;color:var(--muted)}
+[hidden]{display:none!important}
+
+@media (min-width:720px){
+  .wrap{padding:0 40px}
+  .hero{padding:72px 0 64px}
+  .tools{flex-direction:row;align-items:center;justify-content:space-between}
+  .search{max-width:380px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .cols{grid-template-columns:5fr 7fr;gap:48px}
+}
+@media (min-width:1040px){ .grid{grid-template-columns:repeat(3,1fr)} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="lockup" href="../" aria-label="Good Cup Marketing Tools home"><img src="../assets/gc-lockup.png" alt="Good Cup" width="128" height="48"></a>
+    <a class="home" href="../">All tools</a>
+  </div>
+</header>
+
+<div id="list-view">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Farm Library</h1>
+      <p class="sub">The farms and farmers behind our Philippine coffees: where they grow, what they grow, and their story.</p>
+      <p class="count" id="count" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+  <main class="wrap">
+    <div class="tools">
+      <input class="search" id="q" type="search" placeholder="Search a farm, farmer, town or coffee" aria-label="Search the farms">
+      <div class="segs">
+        <div class="seg" role="group" aria-label="Island">
+          <button type="button" data-island="all" aria-pressed="true">All</button>
+          <button type="button" data-island="Luzon" aria-pressed="false">Luzon</button>
+          <button type="button" data-island="Visayas" aria-pressed="false">Visayas</button>
+          <button type="button" data-island="Mindanao" aria-pressed="false">Mindanao</button>
+        </div>
+        <div class="seg" role="group" aria-label="Partnership">
+          <button type="button" data-state="all" aria-pressed="true">Every farm</button>
+          <button type="button" data-state="Active" aria-pressed="false">Active now</button>
+        </div>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No farm matches that yet. Try a town or a farmer's name.</p>
+  </main>
+</div>
+
+<main class="wrap farm" id="farm-view" hidden></main>
+
+<footer>
+  <div class="wrap">Something wrong or missing? Tell the Good Cup team. <span id="updated"></span></div>
+</footer>
+
+<script src="farms-data.js"></script>
+<script>
+(function(){
+  var FARMS = (window.FARM_LIBRARY && window.FARM_LIBRARY.farms) || [];
+  var $ = function(id){ return document.getElementById(id); };
+  var island = "all", state = "all", listScroll = 0, lastSlug = null, cameFromList = false;
+  var MOUNTAIN = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 38l13-18 8 10 6-7 13 15z"/><circle cx="34" cy="13" r="4"/></svg>';
+
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function place(f){ return [f.town, f.province].filter(Boolean).join(", "); }
+  function picBox(f, cls, src){
+    var box = el("div", cls);
+    if (src){ var img = el("img"); img.src = src; img.alt = cls === "pic" ? "" : (f.photo_alt || ""); img.loading = "lazy"; if (f.photo_tall) img.className = "tall"; box.appendChild(img); }
+    else { box.className += " is-empty"; var n = el("div", "nopic"); n.innerHTML = MOUNTAIN; n.appendChild(el("span", null, "Photo to come")); box.appendChild(n); }
+    return box;
+  }
+  function stateWord(f){ return f.status === "Active" ? "Active now" : "In planning"; }
+  function norm(t){ return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function hay(f){ return norm([f.name, f.producer, f.town, f.province, f.species, f.one_line, (f.varietals||[]).join(" "), (f.processing||[]).join(" "), (f.coffees||[]).join(" "), (f.awards||[]).map(function(a){ return a.year + " " + a.text; }).join(" ")].join(" ")); }
+
+  function renderList(){
+    var q = norm($("q").value.trim());
+    var grid = $("grid"); grid.textContent = "";
+    var shown = FARMS.filter(function(f){
+      return (island === "all" || f.island === island) && (state === "all" || f.status === state) && (!q || hay(f).indexOf(q) > -1);
+    });
+    shown.forEach(function(f){
+      var a = el("a", "tile"); a.href = "#" + f.slug;
+      a.appendChild(picBox(f, "pic", f.photo));
+      a.appendChild(el("h2", null, f.name));
+      if (f.producer && f.producer !== f.name) a.appendChild(el("p", "who", f.producer));
+      a.appendChild(el("p", "line", [place(f), f.altitude ? f.altitude.replace(/\s*MASL$/i, "") + " MASL" : "", f.species].filter(Boolean).join(", ")));
+      a.appendChild(el("p", "state", stateWord(f)));
+      grid.appendChild(a);
+    });
+    $("empty").hidden = shown.length > 0;
+    var active = FARMS.filter(function(f){ return f.status === "Active"; }).length;
+    $("count").textContent = (shown.length === FARMS.length ? FARMS.length + " farms, " + active + " of them active now" : shown.length + " of " + FARMS.length + " farms");
+  }
+
+  function fact(dl, k, v){
+    if (!v || (Array.isArray(v) && !v.length)) return;
+    var d = el("div"); d.appendChild(el("dt", null, k)); d.appendChild(el("dd", null, Array.isArray(v) ? v.join(", ") : v)); dl.appendChild(d);
+  }
+  function paras(box, title, text){
+    if (!text) return;
+    box.appendChild(el("h2", null, title));
+    text.split(/\n\s*\n/).forEach(function(p){ if (p.trim()) box.appendChild(el("p", null, p.trim())); });
+  }
+  function list(box, title, items, fn){
+    if (!items || !items.length) return;
+    box.appendChild(el("h2", null, title)); var ul = el("ul");
+    items.forEach(function(it){ var li = el("li"); fn(li, it); ul.appendChild(li); }); box.appendChild(ul);
+  }
+
+  function renderFarm(f){
+    var v = $("farm-view"); v.textContent = "";
+    var back = el("button", "back", "All farms"); back.type = "button";
+    back.addEventListener("click", function(){ if (cameFromList) history.back(); else location.hash = ""; });
+    v.appendChild(back);
+    v.appendChild(picBox(f, "hero-pic", f.photo_large || f.photo));
+    var h = el("h1", null, f.name); h.tabIndex = -1; v.appendChild(h);
+    if (f.producer && f.producer !== f.name) v.appendChild(el("p", "who", f.producer));
+    v.appendChild(el("p", "state", stateWord(f)));
+    var cols = el("div", "cols");
+    var left = el("div"); var dl = el("dl", "facts");
+    fact(dl, "Where", place(f)); fact(dl, "Island", f.island);
+    fact(dl, "Altitude", f.altitude ? f.altitude.replace(/\s*MASL$/i, "") + " MASL" : "");
+    fact(dl, "Species", f.species); fact(dl, "Varietals", f.varietals); fact(dl, "Processing", f.processing);
+    fact(dl, "Harvest", f.harvest); fact(dl, "Started", f.founded); fact(dl, "Size", f.size_ha ? f.size_ha + " ha" : "");
+    left.appendChild(dl);
+    var extra = el("div", "extra");
+    list(extra, "Awards", f.awards, function(li, a){ if (a.year) li.appendChild(el("b", null, a.year)); li.appendChild(document.createTextNode(a.text)); });
+    list(extra, "Our coffees from this farm", f.coffees, function(li, c){ li.textContent = c; });
+    list(extra, "Read more", (f.links||[]).filter(function(l){ return /^https:\/\//.test(l.url); }), function(li, l){ var a = el("a", null, l.label); a.href = l.url; a.target = "_blank"; a.rel = "noopener"; li.appendChild(a); });
+    left.appendChild(extra);
+    var story = el("div", "story");
+    paras(story, "About the farm", f.about_farm);
+    paras(story, "About the farmer", f.about_farmer);
+    if (!f.about_farm && !f.about_farmer){ story.appendChild(el("h2", null, "About the farm")); story.appendChild(el("p", null, f.one_line || "Their story is still being written up.")); }
+    cols.appendChild(left); cols.appendChild(story); v.appendChild(cols);
+    if (f.gallery && f.gallery.length){
+      var s = el("div", "strip");
+      f.gallery.forEach(function(g, i){ var img = el("img"); img.src = g; img.alt = "Photo " + (i + 2) + " from " + f.name; img.loading = "lazy"; s.appendChild(img); });
+      v.appendChild(s);
+    }
+    document.title = f.name + " - Farm Library";
+  }
+
+  function route(){
+    var slug = decodeURIComponent(location.hash.replace(/^#/, ""));
+    var f = FARMS.filter(function(x){ return x.slug === slug; })[0];
+    if (f && !$("list-view").hidden) { listScroll = window.scrollY; cameFromList = lastSlug !== null; }
+    $("list-view").hidden = !!f; $("farm-view").hidden = !f;
+    if (f){
+      renderFarm(f); window.scrollTo(0, 0); $("farm-view").querySelector("h1").focus({ preventScroll: true }); lastSlug = slug;
+    } else {
+      document.title = "Farm Library"; renderList();
+      if (lastSlug){ window.scrollTo(0, listScroll); var t = document.querySelector('.tile[href="#' + lastSlug + '"]'); if (t) t.focus({ preventScroll: true }); }
+      lastSlug = ""; cameFromList = false;
+    }
+  }
+
+  function seg(attr, set){
+    document.querySelectorAll("[data-" + attr + "]").forEach(function(b){
+      b.addEventListener("click", function(){
+        document.querySelectorAll("[data-" + attr + "]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        set(b.getAttribute("data-" + attr)); renderList();
+      });
+    });
+  }
+  seg("island", function(v){ island = v; }); seg("state", function(v){ state = v; });
+  $("q").addEventListener("input", renderList);
+  window.addEventListener("hashchange", route);
+  if (window.FARM_LIBRARY && window.FARM_LIBRARY.updated) $("updated").textContent = "Updated " + window.FARM_LIBRARY.updated + ".";
+  route();
+})();
+</script>
+</body>
+</html>
