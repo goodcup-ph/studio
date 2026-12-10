@@ -88,7 +88,7 @@ footer{margin-top:56px;border-top:1px solid var(--crema);padding:24px 0 32px;fon
 
 <section class="hero"><div class="wrap">
 <h1>Search the NAS from your Claude</h1>
-<p class="sub">Ask in plain words. Get the exact folder to open in the UGREEN app.</p>
+<p class="sub">Ask in plain words. Get the exact folder to open in GoodNAS.</p>
 <div class="go">
 <a class="btn big" href="#prompt-a">Copy the prompt</a>
 <p>About 5 minutes. You paste one prompt into your own Claude, and it does the work.</p>
@@ -102,7 +102,7 @@ footer{margin-top:56px;border-top:1px solid var(--crema);padding:24px 0 32px;fon
 <div class="flow" style="margin-top:16px" aria-label="How it works">
 <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M9 17h4"/></svg><span>A list of file names, folders and tags</span></div>
 <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Your Claude searches the list</span></div>
-<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>You open the folder in the UGREEN app</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>You open the folder in GoodNAS</span></div>
 </div>
 </section>
 
@@ -123,7 +123,7 @@ How to work:
 4. Show the 5 best matches. For each one give: the file name, the full folder path as it appears in the index, and one short line on why it matches (farm, project, tags, usability). Rank the most usable and most specific ones first.
 5. If nothing matches, say "No match in the index" and suggest two other words or filters I could try. Never fill the list with weak guesses.
 6. At the end of every answer, add one line with the date of the index (the file or the status note inside it shows it), and remind me that newer files may be missing. If the index looks older than a month, tell me to ask for a fresh one.
-7. After the matches, tell me how to open the top result in the UGREEN NAS app: open the app, go to Files, open the GOOD CUP folder, then follow the folder path one folder at a time, then find the file name.
+7. After the matches, tell me how to open the top result in GoodNAS (in the browser, or the UGREEN app): open GoodNAS, go to Files, open the GOOD CUP folder, then follow the folder path one folder at a time, then find the file name.
 8. Never download, copy or move files in bulk, and never ask me to. The NAS is slow over the internet, so I will open or stream one file at a time, or queue what I need.
 9. Keep answers short, in plain words, with no technical jargon.
 
@@ -140,7 +140,7 @@ Start by confirming you read the file, then ask me what I am looking for.</pre>
 
 <section class="blk" aria-labelledby="open"><h2 id="open">Then open the file</h2>
 <ol class="steps">
-<li><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div><span class="num">In the UGREEN app</span><h3>Files, GOOD CUP, follow the path</h3><p>Claude gives you a folder path. In the UGREEN NAS app, tap Files, open GOOD CUP, then open each folder in the path in order. Find the file name inside. Open or stream one file at a time.</p></div></li>
+<li><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div><span class="num">In GoodNAS</span><h3>Files, GOOD CUP, follow the path</h3><p>Claude gives you a folder path. In GoodNAS in your browser (or the UGREEN app), open Files, open GOOD CUP, then open each folder in the path in order. Find the file name inside. Open or stream one file at a time.</p></div></li>
 </ol></section>
 
 <section class="check" aria-labelledby="ck">
@@ -157,7 +157,7 @@ Start by confirming you read the file, then ask me what I am looking for.</pre>
 2. Open the file, read the first rows and any key list, and work out what each field means (its fields are name, path, type, farm, project, tags, people, place, yearMonth, description and score). If folders are in a separate table, resolve them to real folder paths.
 3. In ~/GoodCupFileIndex/ write a small Python 3 script called search.py that uses only the standard library. It takes plain words plus optional filters (--type photo|video|doc|audio, --farm, --project, --tag, --year, --usable) and prints the 5 best matches: file name, full folder path, and a short reason. It ranks matches that fit more words higher. If nothing matches it prints "No match in the index" and never guesses.
 4. Run one test search for a farm name I give you and show me the output.
-5. Every result ends with the index date and a note that newer files may be missing. Print how to open the top result: UGREEN NAS app, Files, open GOOD CUP, follow the folder path, find the file.
+5. Every result ends with the index date and a note that newer files may be missing. Print how to open the top result: GoodNAS (browser or UGREEN app), Files, open GOOD CUP, follow the folder path, find the file.
 6. Rules: the index is the only data source. Never claim a file exists that is not in the index. Never mount, download, copy or move files from the NAS. It is slow over the internet, so I open one file at a time or queue it. Never write outside ~/GoodCupFileIndex/.
 
 When it works, tell me the one command to run a search, for example: python3 ~/GoodCupFileIndex/search.py "bukidnon harvest" --type video</pre>
@@ -165,11 +165,11 @@ When it works, tell me the one command to run a search, for example: python3 ~/G
 </div></section>
 
 <section class="blk" aria-labelledby="wr"><h2 id="wr">If something looks wrong</h2><div>
-<details><summary>I cannot open the File search page</summary><p>It needs a Good Cup Claude account. Sign in with your work email. If it still says no access, message Kirk.</p></details>
-<details><summary>I cannot find the Download button</summary><p>Look for Download the index for Claude near the top of the File search page. If it is not there yet, tell Kirk, because the page may still be getting updated.</p></details>
+<details><summary>I cannot open the File search page</summary><p>It asks for the team password. Type it in, or ask in the team chat for the team link. If it still says no access, write in the team chat.</p></details>
+<details><summary>I cannot find the Download button</summary><p>Look for Download the index for Claude near the top of the File search page. If it is not there yet, write in the team chat, because the page may still be getting updated.</p></details>
 <details><summary>Claude cannot read the file</summary><p>Try a new chat and attach the file again. If the file is very large, attach it in Claude on the web or use the Claude Code version.</p></details>
-<details><summary>The file Claude found is not in the app</summary><p>The list is a copy from a past date, so newer or moved files may be missing. Tell Kirk the file name and he can refresh the list.</p></details>
-<details><summary>I need a whole folder of footage</summary><p>Do not copy it all at once. The NAS is slow over the internet. Open or stream the clips you need, or ask Kirk to queue the copy.</p></details>
+<details><summary>The file Claude found is not in the app</summary><p>The list is a copy from a past date, so newer or moved files may be missing. Write the file name in the team chat and ask for a fresh list.</p></details>
+<details><summary>I need a whole folder of footage</summary><p>Do not copy it all at once. The NAS is slow over the internet. Open or stream the clips you need, or ask in the team chat to queue the copy.</p></details>
 </div></section>
 
 <section class="help"><h2>Still stuck?</h2><p>Write in the team chat. Say which step you are on and what you see.</p></section>
