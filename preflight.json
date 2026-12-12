@@ -1,0 +1,4 @@
+{
+  "commands": [["python3", "-I", "checks/site_check.py"]],
+  "push": [["python3", "-I", "checks/site_check.py", "--selftest"], ["python3", "-I", "checks/site_check.py"]]
+}

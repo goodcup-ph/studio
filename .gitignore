@@ -5,3 +5,4 @@
 .DS_Store
 !guides/packs/*.zip
 !handoff/packs/*.zip
+preflight.local.json
