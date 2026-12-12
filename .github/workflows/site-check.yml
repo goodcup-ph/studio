@@ -1,0 +1,14 @@
+name: Site check
+
+# Runs on every push and pull request, so a teammate's push is checked the same way as Kirk's.
+on: [push, pull_request]
+
+jobs:
+  site-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prove every check can fail
+        run: python3 -I checks/site_check.py --selftest
+      - name: Check the site
+        run: python3 -I checks/site_check.py
